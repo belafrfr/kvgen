@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discord Bot Key Generator - Neon</title>
+  <style>
+    /*
+      FONT IMPORT
+    */
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    /* RESET */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: #0a0a0a;
+      color: #d0c6ff;
+      font-family: 'Share Tech Mono', monospace;
+      user-select: none;
+      overflow-x: hidden;
+      overflow-y: hidden; /* prevent page scroll */
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center; /* center vertically */
+      padding: 30px 15px 50px;
+      background:
+        radial-gradient(ellipse at center, #2c005c 0%, #0a0a0a 60%),
+        repeating-radial-gradient(circle at center, transparent 0 10px, #2c005c 10px 12px);
+      background-repeat: no-repeat;
+      background-size: cover;
+      overflow-y: hidden; /* prevent page scroll */
+    }
+
+    /* HEADER */
+    header {
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow:
+        0 0 6px #a75fff,
+        0 0 15px #b885ff,
+        0 0 20px #8055ff;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      letter-spacing: 0.15em;
+      color: #b585ff;
+      margin-bottom: 6px;
+      user-select: text;
+    }
+    header p {
+      font-size: 1.1rem;
+      color: #c9bfffcc;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      user-select: text;
+    }
+
+    /* MAIN FORM CONTAINER */
+    main {
+      background: #1b0e3a;
+      border-radius: 18px;
+      padding: 25px 30px 40px;
+      box-shadow:
+        inset 0 0 15px #a775ff33,
+        0 0 20px #885effaa;
+      width: 100%;
+      max-width: 640px;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-height: 600px; /* limit height so no page scroll */
+      overflow-y: auto; /* scroll inside container only */
+    }
+
+    /* CONTROLS ROW */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 14px;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #b58fff;
+      user-select: text;
+      min-width: 140px;
+    }
+
+    /* SELECT & INPUT STYLES */
+    select, input[type="number"] {
+      background: #1f1040;
+      border: 2px solid #6f3ed0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #d4c9ff;
+      cursor: pointer;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      min-width: 160px;
+      user-select: text;
+      outline-offset: 3px;
+      outline-color: transparent;
+    }
+    select:hover, input[type="number"]:hover,
+    select:focus, input[type="number"]:focus {
+      border-color: #b689ff;
+      box-shadow: 0 0 12px #a071ffaa;
+      outline-color: #a071ffcc;
+    }
+
+    /* Custom select arrow */
+    select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #b689ff 50%),
+        linear-gradient(135deg, #b689ff 50%, transparent 50%);
+      background-position:
+        calc(100% - 25px) calc(50% - 3px),
+        calc(100% - 20px) calc(50% - 3px);
+      background-size: 7px 7px;
+      background-repeat: no-repeat;
+      padding-right: 42px;
+    }
+
+    /* BUTTONS */
+    button {
+      background: linear-gradient(135deg, #ad79ff, #5a2bff);
+      border: none;
+      padding: 13px 30px;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #f0eaff;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow:
+        0 0 12px #9a68ff,
+        inset 0 0 8px #d8a1ff;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+      min-width: 140px;
+      text-shadow: 0 0 4px #7a55ffbb;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #c79bff, #6b34ff);
+      box-shadow:
+        0 0 18px #b385ff,
+        inset 0 0 10px #f4ceff;
+      transform: translateY(-2px);
+    }
+    button:active {
+      transform: translateY(0);
+      box-shadow:
+        0 0 9px #8e5fff,
+        inset 0 0 6px #b66aff;
+    }
+    button:focus {
+      outline: 3px solid #c5aaffaa;
+      outline-offset: 3px;
+    }
+
+    /* OUTPUT BOX */
+    .keys-container {
+      background: linear-gradient(145deg, #24005d, #1a0530);
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow:
+        inset 0 0 16px #8a60ff88,
+        0 0 18px #b77effbb;
+      max-height: 320px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: #eee8ff;
+      font-family: 'Share Tech Mono', monospace;
+      user-select: text;
+      white-space: nowrap;
+      text-shadow:
+        0 0 5px #a775ffaa;
+    }
+
+    /* Scrollbar */
+    .keys-container::-webkit-scrollbar {
+      width: 12px;
+    }
+    .keys-container::-webkit-scrollbar-track {
+      background: #2d004a;
+      border-radius: 12px;
+      box-shadow: inset 0 0 5px #7b59d9;
+    }
+    .keys-container::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #8a6fff, #541bff);
+      border-radius: 12px;
+      box-shadow:
+        inset 0 0 6px #d3b4ff;
+      transition: background 0.3s ease;
+    }
+    .keys-container::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #a178ff, #7f42ff);
+    }
+
+    /* Key item */
+    .key-item {
+      background: linear-gradient(135deg, #431a98, #6a45e0);
+      border-left: 5px solid #b687ff;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow:
+        0 0 10px #7f52ffaa;
+      transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.25s ease;
+      cursor: default;
+      user-select: text;
+    }
+    .key-item:hover {
+      background: linear-gradient(135deg, #6a45e0, #a98cff);
+      box-shadow:
+        0 0 18px #cdaaffcc;
+      transform: scale(1.03);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: auto;
+      color: #5d3ea6aa;
+      font-size: 0.85rem;
+      text-align: center;
+      letter-spacing: 0.08em;
+      padding: 10px 0 0;
+      user-select: text;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      main {
+        width: 100%;
+        padding: 18px 22px 30px;
+        max-height: none; /* allow full height on small screens */
+      }
+      .controls-row {
+        justify-content: center;
+        gap: 14px 12px;
+      }
+      label {
+        min-width: 120px;
+        font-size: 0.9rem;
+      }
+      select, input[type="number"] {
+        min-width: 140px;
+        font-size: 0.95rem;
+        padding: 10px 16px;
+      }
+      button {
+        min-width: 120px;
+        font-size: 1rem;
+        padding: 12px 25px;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      header p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>KV Store Cards</h1>
+  <p>Highest quality store cards</p>
+</header>
+
+<main>
+  <div class="controls-row">
+    <label for="binSelect">Select Card Balance:</label>
+    <select id="binSelect" aria-label="Select card balance">
+      <option value="60457811425|5">&lt; $1,000 AMZ SC</option>
+      <option value="604578114|7">$1,000 AMZ SC</option>
+      <option value="604578118|7">$2,000 AMZ SC</option>
+      <option value="604578114860|4">$5,000 AMZ SC</option>
+      <option value="6045781123|6">$7,000 AMZ SC</option>
+      <option value="60457811496|5">$10,000 AMZ SC</option>
+    </select>
+  </div>
+
+  <div class="controls-row">
+    <label for="quantity">Quantity:</label>
+    <input id="quantity" type="number" min="1" max="100" value="6" aria-label="Quantity to generate" />
+  </div>
+
+  <div class="controls-row" style="gap: 18px;">
+    <button id="generateBtn" type="button" aria-label="Generate keys">Generate</button>
+    <button id="copyBtn" type="button" aria-label="Copy all keys">Copy All</button>
+    <button id="clearBtn" type="button" aria-label="Clear keys">Clear</button>
+  </div>
+
+  <div class="keys-container" id="keysContainer" aria-live="polite" aria-label="Generated keys output" tabindex="0">
+    <!-- Generated keys will appear here -->
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 KV TOOLS - TX61 
+</footer>
+
+<script>
+  // Utilities
+  const randomDigit = () => Math.floor(Math.random() * 10);
+
+  function randomDigits(n) {
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      s += randomDigit();
+    }
+    return s;
+  }
+
+  function randomMonth() {
+    return (Math.floor(Math.random() * 12) + 1).toString().padStart(2, '0');
+  }
+
+  function randomYear() {
+    const currentYear = new Date().getFullYear() % 100;
+    return (currentYear + Math.floor(Math.random() * 6)).toString().padStart(2, '0');
+  }
+
+  function randomCVV() {
+    return randomDigits(3);
+  }
+
+  const keysContainer = document.getElementById('keysContainer');
+  const generateBtn = document.getElementById('generateBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const binSelect = document.getElementById('binSelect');
+  const quantityInput = document.getElementById('quantity');
+
+  function validateQuantity(val) {
+    let n = parseInt(val);
+    if (isNaN(n) || n < 1) return 6;
+    if (n > 100) return 100;
+    return n;
+  }
+
+  function generateKeys() {
+    keysContainer.innerHTML = '';
+
+    const [bin, digitsStr] = binSelect.value.split('|');
+    const digits = parseInt(digitsStr);
+    const quantity = validateQuantity(quantityInput.value);
+
+    for (let i = 0; i < quantity; i++) {
+      const randomPart = randomDigits(digits);
+      const key = bin + randomPart;
+
+      const mm = randomMonth();
+      const yy = randomYear();
+      const cvv = randomCVV();
+
+      const finalKey = `${key}|${mm}|${yy}|${cvv}`;
+
+      const div = document.createElement('div');
+      div.className = 'key-item';
+      div.textContent = finalKey;
+      keysContainer.appendChild(div);
+    }
+
+    // Scroll to top on new generation
+    keysContainer.scrollTop = 0;
+  }
+
+  function copyAllKeys() {
+    const keys = Array.from(keysContainer.children).map(el => el.textContent).join('\n');
+    if (!keys) {
+      alert('No keys to copy!');
+      return;
+    }
+    navigator.clipboard.writeText(keys).then(() => {
+      alert('Keys copied to clipboard!');
+    }).catch(() => {
+      alert('Copy failed. Try selecting keys manually.');
+    });
+  }
+
+  clearBtn.addEventListener('click', () => {
+    keysContainer.innerHTML = '';
+  });
+
+  generateBtn.addEventListener('click', generateKeys);
+  copyBtn.addEventListener('click', copyAllKeys);
+
+  // No initial generation on page load
+</script>
+
+</body>
+</html>
